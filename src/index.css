@@ -1,2 +1,44 @@
 html, body, #root { margin: 0; height: 100%; background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; }
 .app { position: fixed; inset: 0; }
+
+/* ---- HTML overlay panels ---- */
+.panel {
+  position: absolute; background: rgba(18, 22, 30, 0.88); border: 1px solid #2d3542;
+  border-radius: 10px; padding: 12px 14px; font-size: 13px; backdrop-filter: blur(6px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.panel h2 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #8b98a9; }
+.panel h3 { margin: 10px 0 6px; font-size: 14px; }
+.hint { color: #9aa7b8; margin: 8px 0 0; line-height: 1.4; }
+.keys { color: #6e7a8a; margin: 6px 0 10px; }
+kbd { background: #263040; border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+
+.toolbox { top: 14px; left: 14px; width: 250px; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+button {
+  background: #1f2733; color: #e6edf3; border: 1px solid #344052; border-radius: 6px;
+  padding: 7px 6px; cursor: pointer; font: inherit;
+}
+button:hover { background: #2a3442; }
+button.active { background: #2f6feb; border-color: #5b8ff9; }
+button.secondary { width: 100%; color: #9aa7b8; }
+
+.measurements { top: 14px; right: 14px; width: 230px; }
+.battery-total { padding: 6px 8px; background: #1b2330; border-radius: 6px; }
+.measurements table { width: 100%; border-collapse: collapse; }
+.measurements th { text-align: left; color: #8b98a9; font-weight: 600; width: 30px; padding: 3px 0; }
+.measurements td { text-align: right; font-variant-numeric: tabular-nums; }
+.ohms input { width: 80px; background: #0f141b; color: #e6edf3; border: 1px solid #344052; border-radius: 4px; padding: 2px 4px; text-align: right; }
+
+.status { bottom: 14px; left: 14px; width: 340px; }
+.state { margin: 0; font-weight: 600; }
+.state.ok { color: #4cd97b; }
+.state.warn { color: #f5c542; }
+.state.bad { color: #ff5c5c; }
+.state.idle { color: #9aa7b8; }
+.warnings { margin: 8px 0 0; padding: 0; list-style: none; }
+.warnings li { margin: 4px 0; padding: 5px 8px; border-radius: 6px; background: #2a1f1f; line-height: 1.35; }
+.warnings li.OPEN_CIRCUIT { background: #232a36; }
+.warnings .icon { display: inline-block; width: 16px; }
+.legend { margin-top: 10px; color: #c9d4e3; display: flex; align-items: center; gap: 6px; }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; background: #ffd84c; box-shadow: 0 0 8px #ffd84c; }

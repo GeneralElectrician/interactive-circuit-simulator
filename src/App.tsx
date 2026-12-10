@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { Scene } from './scene/Scene';
 import { useCircuit } from './store/circuitStore';
+import { Toolbox } from './ui/Toolbox';
+import { MeasurementsPanel } from './ui/MeasurementsPanel';
+import { StatusPanel } from './ui/StatusPanel';
 
 export default function App() {
   // Keyboard: R rotates, Delete removes, Escape cancels.
@@ -19,6 +22,9 @@ export default function App() {
   return (
     <div className="app">
       <Scene />
+      <Toolbox />
+      <MeasurementsPanel />
+      <StatusPanel />
     </div>
   );
 }
