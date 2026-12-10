@@ -1,3 +1,24 @@
+import { useEffect } from 'react';
+import { Scene } from './scene/Scene';
+import { useCircuit } from './store/circuitStore';
+
 export default function App() {
-  return <div className="app">Breadboard Circuit Simulator</div>;
+  // Keyboard: R rotates, Delete removes, Escape cancels.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return;
+      const s = useCircuit.getState();
+      if (e.key === 'r' || e.key === 'R') s.rotate();
+      else if (e.key === 'Delete' || e.key === 'Backspace') s.removeSelected();
+      else if (e.key === 'Escape') s.cancel();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <div className="app">
+      <Scene />
+    </div>
+  );
 }

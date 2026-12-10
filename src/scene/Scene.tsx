@@ -1,0 +1,36 @@
+/** The 3D view. Reads the store; never solves the circuit itself. */
+import { useEffect } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls } from '@react-three/drei';
+import { useCircuit } from '../store/circuitStore';
+import { Board } from './Board';
+import { Parts } from './Parts';
+
+export function Scene() {
+  const dragging = useCircuit((s) => s.dragging);
+
+  // Finish a drag even if the pointer is released off the board.
+  useEffect(() => {
+    const up = () => {
+      if (useCircuit.getState().dragging) useCircuit.getState().drop();
+    };
+    window.addEventListener('pointerup', up);
+    return () => window.removeEventListener('pointerup', up);
+  }, []);
+
+  return (
+    <Canvas shadows="percentage" camera={{ position: [0, 30, 27], fov: 45 }} dpr={[1, 2]}>
+      <color attach="background" args={['#0d1117']} />
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[10, 25, 12]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-40} shadow-camera-right={40} shadow-camera-top={30} shadow-camera-bottom={-30} />
+      <hemisphereLight args={['#bcd4ff', '#2a2218', 0.4]} />
+      <group position={[5, 0, 0]}>
+        <Board />
+        <Parts />
+      </group>
+      {/* Orbiting is turned off while a part is being dragged so the camera does not fight the drag. */}
+      <OrbitControls makeDefault enabled={!dragging} target={[0, 0, 0]} maxPolarAngle={Math.PI / 2.1} minDistance={10} maxDistance={80} />
+    </Canvas>
+  );
+}
