@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { GridPos, Rotation } from '../../model';
 import { boardPartPins, LED_HEIGHT } from '../geometry';
 import { partHandlers } from './interaction';
+import { Smoke } from './Smoke';
 
 /** Map current to emissive intensity: 0 → 20 mA becomes 0 → 4. */
 export function ledIntensity(current: number): number {
@@ -36,14 +37,14 @@ export function Led(props: {
         <mesh position={[0, 0.25, 0]}>
           <cylinderGeometry args={[0.5, 0.55, 0.5, 20]} />
           <meshStandardMaterial
-            color={color} emissive={props.burnt ? '#000' : '#ff1010'} emissiveIntensity={intensity}
+            color={color} emissive={props.burnt ? '#000' : '#ff0800'} emissiveIntensity={intensity}
             toneMapped={false} transparent opacity={props.burnt ? 1 : 0.9} roughness={0.25}
           />
         </mesh>
         <mesh position={[0, 0.5, 0]}>
           <sphereGeometry args={[0.5, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
           <meshStandardMaterial
-            color={color} emissive={props.burnt ? '#000' : '#ff1010'} emissiveIntensity={intensity}
+            color={color} emissive={props.burnt ? '#000' : '#ff0800'} emissiveIntensity={intensity}
             toneMapped={false} transparent opacity={props.burnt ? 1 : 0.9} roughness={0.25}
           />
         </mesh>
@@ -54,6 +55,8 @@ export function Led(props: {
           </mesh>
         )}
       </group>
+      {/* A burnt LED goes dark grey and puffs a little smoke */}
+      {props.burnt && <Smoke position={mid.clone().setY(LED_HEIGHT + 0.6)} />}
     </group>
   );
 }
